@@ -1,0 +1,372 @@
+<section class="abschnitt">
+  <div class="rahmen">
+    <p class="dachzeile">Begleitung & Angebote</p>
+    <h1 class="text-4xl leading-[1.12] sm:text-6xl">Wo möchtest du gerade anfangen?</h1>
+    <div class="fliess mt-7 max-w-2xl">
+      <p>
+        Vielleicht möchtest du wieder mehr Energie haben und dich in deinem Körper wohler fühlen.
+        Vielleicht beschäftigt dich eine Entscheidung oder Veränderung. Oder du merkst, dass mehrere
+        Dinge zusammenhängen.
+      </p>
+      <p>
+        Du musst noch nicht wissen, welche Begleitung die richtige für dich ist. Schau in Ruhe,
+        welcher Einstieg sich für dich gerade passend anfühlt.
+      </p>
+    </div>
+
+    <ul class="mt-12 grid gap-5 lg:grid-cols-3">
+      @for (einstieg of einstiege; track einstieg.bereich) {
+        <li class="karte flex flex-col">
+          <p class="dachzeile">{{ einstieg.bereich }}</p>
+          <h2 class="text-2xl">{{ einstieg.titel }}</h2>
+          <div class="mt-4 mb-6 space-y-3">
+            @for (text of einstieg.texte; track text) {
+              <p>{{ text }}</p>
+            }
+          </div>
+          <a routerLink="/angebote" [fragment]="einstieg.ziel" class="textlink mt-auto"
+            >→ {{ einstieg.link }}</a
+          >
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section id="ganzheitlich" class="abschnitt bg-salbei">
+  <div class="rahmen">
+    <div class="max-w-3xl">
+      <p class="dachzeile">Ganzheitliche Begleitung</p>
+      <h2 class="titel">Wenn nicht nur eine Sache gerade nach Veränderung ruft.</h2>
+      <div class="fliess mt-6">
+        <p>
+          Vielleicht möchtest du wieder mehr Energie haben und dich in deinem Körper wohler fühlen.
+          Gleichzeitig beschäftigt dich eine Situation im Job, dein Alltag verändert sich oder du
+          fragst dich: Wie möchte ich meine nächsten Jahre eigentlich leben?
+        </p>
+        <p>
+          Bei mir müssen diese Themen nicht in verschiedene Schubladen. Wir schauen gemeinsam
+          darauf, was gerade wichtig ist – körperlich, persönlich oder beruflich – und was du
+          Schritt für Schritt so verändern möchtest, dass es zu deinem Leben heute passt.
+        </p>
+        <p class="font-serif text-2xl text-tanne">
+          Nicht alles auf einmal. Sondern das Richtige zur richtigen Zeit.
+        </p>
+      </div>
+    </div>
+
+    <div class="karte mt-12 grid gap-6 md:grid-cols-[2fr_1fr] md:items-center">
+      <div>
+        <p class="dachzeile">Kompassgespräch · Orientieren</p>
+        <h3 class="text-2xl">Erst einmal herausfinden, wo du stehst.</h3>
+        <p class="mt-4">
+          Du merkst, dass sich etwas verändern soll, weißt aber noch nicht genau, wo du anfangen
+          möchtest. Wir sortieren gemeinsam, was dich gerade beschäftigt, was dir wichtig ist und
+          welcher nächste Schritt zu dir und deinem Leben passt.
+        </p>
+      </div>
+      <div class="md:text-right">
+        <p class="mb-4 font-serif text-2xl text-tanne">75 Minuten · 149 €</p>
+        <a [href]="anfrage('Anfrage Kompassgespräch')" class="knopf">Kompassgespräch anfragen</a>
+      </div>
+    </div>
+
+    <div class="mt-5 grid gap-5 lg:grid-cols-2">
+      @for (paket of pakete; track paket.dauer) {
+        <article class="karte flex flex-col">
+          <p class="dachzeile">{{ paket.dauer }}</p>
+          <h3 class="text-3xl">{{ paket.name }}</h3>
+          <div class="mt-4 space-y-3">
+            @for (text of paket.texte; track text) {
+              <p>{{ text }}</p>
+            }
+          </div>
+          <ul class="haken mt-6 mb-8">
+            <li>ausführliche Start-Anamnese, 60–75 Min.</li>
+            <li>{{ paket.termine }}</li>
+            <li>Bewegung, Ernährung & Coaching nach deinem Bedarf</li>
+            <li>{{ paket.checkins }}</li>
+            <li>Balance Test inkl. Auswertung</li>
+            <li>persönlicher WhatsApp-Support Mo–Fr., 9–16 Uhr</li>
+          </ul>
+          <div class="mt-auto">
+            <p class="font-serif text-3xl text-tanne">{{ paket.dauer }} · {{ paket.preis }}</p>
+            <p class="mt-1 mb-5 text-sm">Ratenzahlung möglich.</p>
+            <a [href]="anfrage('Anfrage ' + paket.dauer + ' Begleitung')" class="knopf"
+              >{{ paket.dauer }} anfragen</a
+            >
+          </div>
+        </article>
+      }
+    </div>
+    <p class="mt-8 text-sm">
+      Alle Termine sind online und offline möglich. Alle Preise verstehen sich inklusive
+      gesetzlicher Umsatzsteuer.
+    </p>
+  </div>
+</section>
+
+<section id="coaching" class="abschnitt">
+  <div class="rahmen">
+    <div class="max-w-3xl">
+      <h2 class="titel">Du möchtest ganz konkret bei einem Thema anfangen?</h2>
+      <p class="mt-6 text-lg">
+        Nicht immer braucht es eine längere Begleitung. Vielleicht weißt du schon ziemlich genau,
+        wobei du Unterstützung möchtest. Dann kannst du ganz konkret mit Coaching, Pilates oder Yoga
+        starten.
+      </p>
+    </div>
+
+    <article class="karte mt-12 grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="dachzeile">Systemisches Coaching</p>
+        <h3 class="text-2xl">Wenn du eine Sache für dich sortieren möchtest.</h3>
+        <p class="mt-4">
+          Eine berufliche Situation, eine Entscheidung, ein Konflikt oder eine persönliche
+          Veränderung beschäftigt dich? Wir schauen gemeinsam darauf, was dahintersteckt, welche
+          Möglichkeiten du hast und welcher nächste Schritt für dich passt.
+        </p>
+      </div>
+      <div class="self-center">
+        <ul class="preise">
+          <li><span>60 Minuten</span><strong>111 €</strong></li>
+          <li><span>90 Minuten Intensivtermin</span><strong>166 €</strong></li>
+        </ul>
+        <a [href]="anfrage('Anfrage Systemisches Coaching')" class="knopf mt-6"
+          >Coaching anfragen</a
+        >
+      </div>
+    </article>
+
+    <div id="bewegung" class="mt-5 grid scroll-mt-24 gap-5 lg:grid-cols-2">
+      @for (stunde of einzelstunden; track stunde.titel) {
+        <article class="karte flex flex-col">
+          <p class="dachzeile">{{ stunde.titel }}</p>
+          <h3 class="text-2xl">{{ stunde.kern }}</h3>
+          <div class="mt-4 mb-6 space-y-3">
+            @for (text of stunde.texte; track text) {
+              <p>{{ text }}</p>
+            }
+          </div>
+          <div class="mt-auto">
+            <ul class="preise">
+              <li><span>Einzelstunde</span><strong>89 €</strong></li>
+              <li><span>5er-Karte</span><strong>420 €</strong></li>
+              <li><span>10er-Karte</span><strong>800 €</strong></li>
+            </ul>
+            <p class="mt-3 text-sm">Gruppen nach individueller Absprache.</p>
+            <a [href]="anfrage(stunde.anfrage)" class="knopf mt-5">{{ stunde.link }}</a>
+          </div>
+        </article>
+      }
+    </div>
+
+    <article
+      id="online-pilates"
+      class="mt-5 grid scroll-mt-24 gap-8 rounded-3xl bg-tanne p-7 text-creme sm:p-9 lg:grid-cols-2"
+    >
+      <div>
+        <h3 class="text-3xl text-creme!">Online Pilates</h3>
+        <p class="mt-4 text-lg">
+          60 Minuten von deinem Wohnzimmer aus. Such dir deinen Termin aus und buch dich direkt ein.
+          Du magst erst einmal gratis reinschnuppern? Dann schreib mir für deine
+          <a
+            [href]="anfrage('Probestunde Online Pilates')"
+            class="font-bold text-apricot underline underline-offset-4"
+            >Probestunde</a
+          >.
+        </p>
+      </div>
+      <div class="self-center">
+        <ul class="divide-y divide-creme/20 border-y border-creme/20">
+          <li class="flex justify-between py-3"><span>Einzelstunde</span><strong>12 €</strong></li>
+          <li class="flex justify-between py-3"><span>5er-Karte</span><strong>55 €</strong></li>
+          <li class="flex justify-between py-3"><span>10er-Karte</span><strong>100 €</strong></li>
+        </ul>
+        <a
+          [href]="kontakt.onlinePilates"
+          rel="noopener"
+          class="mt-6 inline-flex rounded-full bg-apricot px-7 py-3.5 font-semibold text-tanne hover:bg-creme"
+        >
+          Online Pilates buchen
+        </a>
+      </div>
+    </article>
+    <p class="mt-8 text-sm">
+      Alle Termine sind online und offline möglich. Alle Preise verstehen sich inklusive
+      gesetzlicher Umsatzsteuer.
+    </p>
+  </div>
+</section>
+
+<section id="ernaehrung" class="abschnitt bg-sand">
+  <div class="rahmen">
+    <div class="max-w-3xl">
+      <h2 class="titel">Ernährung & Gesundheit, die zu deinem Leben passt.</h2>
+      <div class="fliess mt-6">
+        <p>Nicht noch mehr Regeln. Sondern genauer hinschauen, was zu dir passt.</p>
+        <p>
+          Du weißt wahrscheinlich längst einiges über gesunde Ernährung. Entscheidend ist, was dein
+          Körper braucht – und was sich in deinem Alltag tatsächlich umsetzen lässt.
+        </p>
+        <p>
+          Wir können bei deiner Ernährung beginnen oder, wenn es für deine Fragestellung sinnvoll
+          ist, ausgewählte Werte ergänzend betrachten.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid items-start gap-5 lg:grid-cols-2">
+      <article class="karte">
+        <p class="dachzeile">Ernährungsberatung</p>
+        <h3 class="text-2xl">Ernährung, die zu deinem Leben passt.</h3>
+        <p class="mt-4">
+          Wir schauen auf deine aktuelle Ernährung, deinen Alltag, deine Gewohnheiten und darauf,
+          was du konkret verändern möchtest. Keine perfekte Ernährung nach Lehrbuch. Sondern
+          Empfehlungen und Veränderungen, die für dich tatsächlich umsetzbar sind.
+        </p>
+        <ul class="preise mt-6">
+          <li><span>Ernährungs-Check, ca. 60 Minuten</span><strong>99 €</strong></li>
+          <li>
+            <span
+              >Ernährungsanalyse & Anamnese, 90 Minuten inkl. Anamnesebogen, Auswertung und
+              konkreten Empfehlungen</span
+            >
+            <strong>169 €</strong>
+          </li>
+          <li><span>Follow-up, 45–60 Minuten</span><strong>99 €</strong></li>
+        </ul>
+        <h4 class="mt-7 mb-3 font-bold text-tanne">3 Monate Ernährungsbegleitung</h4>
+        <ul class="haken">
+          <li>ausführliche Anamnese</li>
+          <li>individueller Ernährungsplan</li>
+          <li>Check-up alle 2 Wochen, ca. 45 Min.</li>
+          <li>laufende Anpassungen</li>
+          <li>persönlicher WhatsApp-Support Mo–Fr., 9–16 Uhr</li>
+        </ul>
+        <h4 class="mt-6 font-bold text-tanne">6 Monate Ernährungsbegleitung</h4>
+        <a [href]="anfrage('Anfrage Ernährungsberatung')" class="knopf mt-7"
+          >Ernährungsberatung anfragen</a
+        >
+      </article>
+
+      <article class="karte">
+        <p class="dachzeile">Testbasierte Gesundheit</p>
+        <h3 class="text-2xl">Nicht nur vermuten. Genauer hinschauen.</h3>
+        <p class="mt-4">
+          Je nach Fragestellung können ausgewählte Tests zusätzliche Informationen liefern.
+          Gemeinsam schauen wir, welcher Test sinnvoll sein kann und wie die Ergebnisse im passenden
+          Rahmen eingeordnet werden.
+        </p>
+        <ul class="preise mt-6">
+          @for (test of tests; track test.name) {
+            <li>
+              <span
+                ><b class="text-tanne">{{ test.name }}</b
+                ><br />{{ test.text }}</span
+              >
+              <strong>{{ test.preis }}</strong>
+            </li>
+          }
+        </ul>
+        <a [href]="anfrage('Anfrage Test & Beratung')" class="knopf mt-7"
+          >Test & Beratung anfragen</a
+        >
+      </article>
+    </div>
+    <p class="mt-8 text-sm">
+      Alle Termine sind online und offline möglich. Alle Preise verstehen sich inklusive
+      gesetzlicher Umsatzsteuer.
+    </p>
+  </div>
+</section>
+
+<section id="retreat" class="abschnitt">
+  <div class="rahmen grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <p class="dachzeile">Retreats · Events</p>
+      <h2 class="titel">Retreats</h2>
+      <div class="fliess mt-6">
+        <p class="font-serif text-2xl text-abendrot italic">
+          Stell dir vor, du wachst mit der Sonne Spaniens auf.
+        </p>
+        <p>Du atmest tief durch. Du lässt den Alltag für einen Moment hinter dir.</p>
+        <p>
+          Mit Yoga, Pilates und Bewegung in der Natur findest du zurück zu neuer Kraft, Leichtigkeit
+          und innerer Ruhe.
+        </p>
+        <p>Eine Woche, die dich noch lange begleiten wird.</p>
+        <p>Zeit für besondere Momente. Für Verbindung, Bewegung und neue Perspektiven.</p>
+      </div>
+      <a [href]="kontakt.retreat" rel="noopener" class="knopf mt-8">→ Magic Moments</a>
+    </div>
+    <img
+      ngSrc="bilder/retreat-magic-moments.webp"
+      width="768"
+      height="644"
+      alt="Magic Moments: aktive Erholung unter der spanischen Sonne, 9. bis 16. Mai 2027"
+      class="h-auto w-full rounded-3xl shadow-xl"
+    />
+  </div>
+
+  <div class="rahmen mt-14">
+    <h3 class="text-2xl">Weitere Retreats 2026/2027</h3>
+    <ul class="mt-5 grid gap-5 md:grid-cols-2">
+      <li class="karte">
+        <p class="dachzeile">19.–21.03.2027</p>
+        <p class="font-serif text-xl text-tanne">Yoga und Malen, Ostsee</p>
+      </li>
+      <li class="karte">
+        <p class="dachzeile">18.–20.06.2027</p>
+        <p class="font-serif text-xl text-tanne">
+          Moorleuchten, 3 Tage Yoga, Pilates, Meditation und Coaching in der IQBAL Moorperle
+        </p>
+      </li>
+    </ul>
+
+    <div class="mt-14 max-w-3xl">
+      <h3 class="text-3xl">Gesundheit und Entwicklung dürfen auch gemeinsam stattfinden.</h3>
+      <div class="fliess mt-5">
+        <p>
+          Neben meiner persönlichen Begleitung entwickle ich individuelle Formate für Gruppen. Das
+          können Workshops rund um Gesundheit, Bewegung und gesunde Routinen sein, Pilates- oder
+          Yoga-Einheiten oder Impulse zur persönlichen Entwicklung.
+        </p>
+        <p>
+          Auch Retreats und besondere Events gestalten wir gemeinsam passend zu Anlass und Gruppe.
+        </p>
+        <p>Inhalt, Dauer und Preis richten sich nach dem gewünschten Format.</p>
+      </div>
+      <a [href]="anfrage('Anfrage individuelles Angebot')" class="knopf-hell mt-7"
+        >Individuelles Angebot anfragen</a
+      >
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="abschnitt bg-salbei">
+  <div class="rahmen max-w-3xl! text-center">
+    <p class="dachzeile">Noch unsicher?</p>
+    <h2 class="titel">Du musst nicht schon wissen, was zu dir passt.</h2>
+    <div class="fliess mt-7">
+      <p>
+        Vielleicht weißt du genau, womit du starten möchtest. Vielleicht hast du beim Lesen aber
+        auch gedacht: „Eigentlich sind es bei mir gleich mehrere Dinge.“
+      </p>
+      <p>Du musst dafür noch keine fertige Vorstellung davon haben, was sich verändern soll.</p>
+      <p>
+        Erzähl mir kurz, wo du gerade stehst, was du verändern möchtest und wobei du dir
+        Unterstützung wünschst. Ich melde mich bei dir und wir schauen, welcher nächste Schritt
+        sinnvoll ist.
+      </p>
+    </div>
+    <app-kontaktformular class="karte mt-10 block text-left" />
+
+    <p class="mt-9 font-semibold text-tanne">Oder melde dich direkt:</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-3">
+      <a [href]="anfrage('Anfrage an Heike')" class="knopf-hell">E-Mail schreiben</a>
+      <a [href]="kontakt.whatsapp" rel="noopener" class="knopf-hell">WhatsApp</a>
+      <a [href]="kontakt.telefonLink" class="knopf-hell">{{ kontakt.telefon }}</a>
+    </div>
+  </div>
+</section>

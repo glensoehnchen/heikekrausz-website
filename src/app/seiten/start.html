@@ -1,0 +1,151 @@
+<section class="relative overflow-hidden">
+  <div
+    aria-hidden="true"
+    class="absolute -top-32 -right-24 size-[30rem] rounded-full bg-apricot/40 blur-3xl"
+  ></div>
+  <div class="rahmen relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.6fr_1fr]">
+    <div>
+      <p class="dachzeile">Ganzheitliche Begleitung</p>
+      <h1 class="text-4xl leading-[1.08] sm:text-6xl">
+        Dein Leben ist gut. <em class="text-abendrot">Und trotzdem</em> darf sich etwas verändern.
+      </h1>
+      <p class="mt-7 max-w-xl text-xl leading-relaxed">
+        Wenn du viel erreicht hast und deine nächsten Jahre bewusster gestalten möchtest –
+        körperlich, persönlich und beruflich.
+      </p>
+      <p class="mt-4 max-w-xl text-lg text-tinte/75">
+        Nicht alles neu. Sondern genauer hinschauen, was heute zu dir passt.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a routerLink="/angebote" class="knopf">Begleitung & Angebote ansehen</a>
+        <a routerLink="/ueber-mich" class="knopf-hell">Über mich</a>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-84">
+      <img
+        ngSrc="bilder/heike.webp"
+        width="336"
+        height="768"
+        priority
+        alt="Heike Krauß in einem grün-weiß gestreiften Kleid im Garten"
+        class="aspect-[3/4.4] w-full rounded-t-full rounded-b-3xl object-cover object-top shadow-2xl shadow-tanne/20"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt bg-sand">
+  <div class="rahmen grid gap-10 lg:grid-cols-2">
+    <h2 class="titel">Eigentlich läuft dein Leben. Und trotzdem verändert sich etwas.</h2>
+    <div class="fliess">
+      <p>
+        Du hast gearbeitet, Familie begleitet, organisiert und Verantwortung übernommen. Vieles
+        davon gehört zu deinem Leben und darf auch bleiben.
+      </p>
+      <p>
+        Die Kinder werden selbstständiger. Vielleicht merkst du, dass dein Körper heute etwas
+        anderes braucht als noch vor zehn Jahren. Oder du fragst dich immer öfter:
+      </p>
+      <p class="font-serif text-2xl text-abendrot italic">
+        Was möchte eigentlich ich mit meinen nächsten Jahren?
+      </p>
+      <p>
+        Nicht, weil dein bisheriges Leben falsch ist. Sondern weil jetzt Raum entsteht, neu
+        hinzuschauen.
+      </p>
+      <a routerLink="/angebote" fragment="ganzheitlich" class="textlink">→ Über meine Begleitung</a>
+    </div>
+  </div>
+
+  <div class="rahmen mt-14 grid gap-5 md:grid-cols-2">
+    <div class="karte">
+      <p class="dachzeile">Körper & Energie</p>
+      <h3 class="text-2xl">Ich möchte mich wieder richtig gut fühlen.</h3>
+      <p class="mt-4">
+        Mehr Energie. Mehr Bewegung. Und Routinen, die auch dann funktionieren, wenn dein Kalender
+        voll ist.
+      </p>
+      <a routerLink="/angebote" fragment="ernaehrung" class="textlink mt-6 inline-block">
+        → Gesundheit & Energie
+      </a>
+    </div>
+    <div class="karte">
+      <p class="dachzeile">Klarheit & Veränderung</p>
+      <h3 class="text-2xl">Ich frage mich, was jetzt noch kommen darf.</h3>
+      <p class="mt-4">
+        Vielleicht steht eine Entscheidung an. Oder du spürst, dass du deine nächsten Jahre
+        bewusster gestalten möchtest.
+      </p>
+      <a routerLink="/angebote" fragment="coaching" class="textlink mt-6 inline-block">
+        → Klarheit & neue Möglichkeiten
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="rahmen">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="titel">
+        Du musst nicht alles verändern. Nur das, was heute nicht mehr zu dir passt.
+      </h2>
+      <div class="fliess mt-7">
+        <p>
+          Vielleicht möchtest du wieder mehr Energie haben. Dich in deinem Körper wohler fühlen.
+          Oder herausfinden, wie du deine nächsten Jahre bewusst gestalten möchtest.
+        </p>
+        <p>
+          Es geht nicht darum, dein bisheriges Leben infrage zu stellen. Es geht darum, bewusster zu
+          entscheiden, was bleiben darf – und was sich verändern darf.
+        </p>
+      </div>
+      <a routerLink="/angebote" fragment="ganzheitlich" class="knopf mt-8"
+        >Wie ich dich begleiten kann</a
+      >
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt bg-salbei">
+  <div class="rahmen">
+    <div class="max-w-3xl">
+      <p class="dachzeile">Bewusst Entscheidungen treffen</p>
+      <h2 class="titel">Du musst noch nicht wissen, was du brauchst</h2>
+      <div class="fliess mt-6">
+        <p>
+          Manchmal ist ziemlich klar, was sich verändern soll. Und manchmal merkst du einfach nur:
+          So wie bisher möchte ich nicht weitermachen.
+        </p>
+        <p>
+          Beides ist ein guter Ausgangspunkt. Wir schauen gemeinsam darauf, wo du gerade stehst, was
+          dir wichtig ist und welcher nächste Schritt wirklich zu deinem Leben passt.
+        </p>
+      </div>
+    </div>
+    <ul class="mt-12 grid gap-8 md:grid-cols-3">
+      @for (weg of wege; track weg.titel) {
+        <li class="border-t-2 border-tanne/30 pt-5">
+          <h3 class="text-2xl">{{ weg.titel }}</h3>
+          <p class="mt-3">{{ weg.text }}</p>
+        </li>
+      }
+    </ul>
+    <a routerLink="/angebote" class="knopf mt-12">→ Begleitung & Angebote ansehen</a>
+  </div>
+</section>
+
+<section id="stimmen" class="abschnitt">
+  <div class="rahmen">
+    <h2 class="titel max-w-3xl">Was andere über die Zusammenarbeit mit mir sagen</h2>
+    <div class="mt-12 gap-5 md:columns-2">
+      @for (stimme of stimmen; track stimme.name) {
+        <figure class="karte mb-5 break-inside-avoid">
+          <p class="tracking-widest text-abendrot" role="img" aria-label="5 von 5 Sternen">★★★★★</p>
+          <blockquote class="mt-4 text-lg leading-relaxed">„{{ stimme.text }}“</blockquote>
+          <figcaption class="mt-5 font-bold text-tanne">— {{ stimme.name }}</figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

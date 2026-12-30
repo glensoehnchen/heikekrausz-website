@@ -1,0 +1,37 @@
+<form (submit)="senden($event)" class="grid gap-5 sm:grid-cols-2">
+  <label class="block">
+    <span class="mb-1.5 block font-semibold text-tanne">Vorname & Nachname</span>
+    <input type="text" name="name" autocomplete="name" required class="feld" />
+  </label>
+
+  <label class="block">
+    <span class="mb-1.5 block font-semibold text-tanne">E-Mail-Adresse</span>
+    <input type="email" name="email" autocomplete="email" required class="feld" />
+  </label>
+
+  <label class="block sm:col-span-2">
+    <span class="mb-1.5 block font-semibold text-tanne">Wofür interessierst du dich?</span>
+    <select name="thema" class="feld">
+      <option value="">Bitte auswählen…</option>
+      @for (thema of themen; track thema) {
+        <option [value]="thema">{{ thema }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="block sm:col-span-2">
+    <span class="mb-1.5 block font-semibold text-tanne">Was möchtest du gerade verändern?</span>
+    <textarea name="nachricht" rows="5" maxlength="1500" required class="feld"></textarea>
+  </label>
+
+  <div class="sm:col-span-2">
+    <button type="submit" [disabled]="!bereit()" class="knopf cursor-pointer">
+      Anfrage senden
+    </button>
+    <p class="mt-3 text-sm">
+      Es öffnet sich dein E-Mail-Programm mit der fertigen Nachricht. Erst wenn du sie dort
+      abschickst, kommt sie bei mir an. Mehr dazu in der
+      <a routerLink="/datenschutz" class="textlink">Datenschutzinformation</a>.
+    </p>
+  </div>
+</form>

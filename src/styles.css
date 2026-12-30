@@ -1,0 +1,106 @@
+/* Nur unterhalb von src/ nach Klassennamen suchen. */
+@import 'tailwindcss' source('.');
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/manrope';
+
+@theme {
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+
+  --color-creme: #f8f4ec;
+  --color-sand: #efe6d6;
+  --color-tanne: #1d3a30;
+  --color-tinte: #2b3430;
+  --color-blatt: #4f9a63;
+  --color-salbei: #dce8da;
+  --color-abendrot: #a8522f;
+  --color-apricot: #f0bf93;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-creme font-sans text-tinte antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-tanne text-balance;
+    font-weight: 450;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-abendrot;
+  }
+}
+
+@layer components {
+  .rahmen {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .abschnitt {
+    @apply scroll-mt-20 py-16 sm:py-24;
+  }
+
+  .dachzeile {
+    @apply mb-4 text-xs font-bold tracking-[0.22em] text-abendrot uppercase;
+  }
+
+  .titel {
+    @apply text-3xl leading-tight sm:text-5xl sm:leading-[1.1];
+  }
+
+  .fliess {
+    @apply space-y-4 text-lg leading-relaxed text-pretty;
+  }
+
+  .knopf {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-tanne px-7 py-3.5 text-center font-semibold text-creme transition hover:bg-abendrot;
+  }
+
+  .knopf-hell {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-tanne/30 px-7 py-3.5 text-center font-semibold text-tanne transition hover:border-tanne hover:bg-tanne hover:text-creme;
+  }
+
+  .feld {
+    @apply w-full rounded-xl border border-tanne/25 bg-white px-4 py-3 text-tinte;
+  }
+
+  .textlink {
+    @apply font-semibold text-abendrot underline decoration-abendrot/30 underline-offset-4 hover:decoration-abendrot;
+  }
+
+  .karte {
+    @apply rounded-3xl bg-white/70 p-7 ring-1 ring-tanne/10 sm:p-9;
+  }
+
+  .haken {
+    @apply space-y-2;
+  }
+
+  .haken li {
+    @apply relative pl-7;
+  }
+
+  .haken li::before {
+    content: '✓';
+    @apply absolute left-0 font-bold text-blatt;
+  }
+
+  .preise {
+    @apply divide-y divide-tanne/10 border-y border-tanne/10;
+  }
+
+  .preise li {
+    @apply flex items-baseline justify-between gap-4 py-3;
+  }
+
+  .preise strong {
+    @apply shrink-0 font-serif text-xl font-medium text-tanne;
+  }
+}

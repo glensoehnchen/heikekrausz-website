@@ -1,0 +1,161 @@
+<a
+  href="#inhalt"
+  (click)="$event.preventDefault(); inhalt.focus()"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2"
+>
+  Zum Inhalt springen
+</a>
+
+<header class="sticky top-0 z-40 border-b border-tanne/10 bg-creme/90 backdrop-blur">
+  <div class="rahmen flex h-18 items-center justify-between gap-4">
+    <a routerLink="/" (click)="schliessen()" class="font-serif text-2xl text-tanne">
+      Heike Krauß
+    </a>
+
+    <button
+      type="button"
+      class="rounded-full border border-tanne/30 px-4 py-2 text-sm font-semibold text-tanne xl:hidden"
+      aria-controls="hauptmenue"
+      [attr.aria-expanded]="menuOffen()"
+      (click)="menuOffen.set(!menuOffen())"
+    >
+      {{ menuOffen() ? 'Schließen' : 'Menü' }}
+    </button>
+
+    <nav
+      id="hauptmenue"
+      aria-label="Hauptmenü"
+      class="absolute inset-x-0 top-18 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-tanne/10 bg-creme px-5 py-4 xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0"
+      [class.hidden]="!menuOffen()"
+    >
+      <ul class="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-6">
+        @for (seite of seiten; track seite.pfad; let i = $index) {
+          <li
+            class="group relative"
+            [attr.data-untermenue]="seite.unterpunkte ? '' : null"
+            (mouseleave)="untermenue.set(null)"
+            (focusout)="fokusVerlassen($event)"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <a
+                [routerLink]="seite.pfad"
+                routerLinkActive="text-abendrot"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="schliessen()"
+                class="block py-2 text-sm font-semibold whitespace-nowrap hover:text-abendrot"
+              >
+                {{ seite.name }}
+              </a>
+              @if (seite.unterpunkte) {
+                <button
+                  type="button"
+                  class="cursor-pointer rounded-full px-3 py-2 hover:text-abendrot xl:px-1"
+                  [attr.aria-label]="'Unterseiten von ' + seite.name"
+                  [attr.aria-controls]="'untermenue-' + i"
+                  [attr.aria-expanded]="untermenue() === seite.pfad"
+                  (click)="umschalten(seite.pfad)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 12 8"
+                    class="h-2 w-3 transition-transform"
+                    [class.rotate-180]="untermenue() === seite.pfad"
+                  >
+                    <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="2" />
+                  </svg>
+                </button>
+              }
+            </div>
+
+            @if (seite.unterpunkte) {
+              <div
+                [id]="'untermenue-' + i"
+                class="xl:absolute xl:top-full xl:left-0 xl:pt-2"
+                [class]="untermenue() === seite.pfad ? 'block' : 'hidden xl:group-hover:block'"
+              >
+                <ul
+                  class="border-l-2 border-salbei pl-4 xl:min-w-60 xl:rounded-2xl xl:border xl:border-tanne/10 xl:bg-creme xl:p-2 xl:shadow-xl xl:shadow-tanne/10"
+                >
+                  @for (punkt of seite.unterpunkte; track punkt.anker) {
+                    <li>
+                      <a
+                        [routerLink]="seite.pfad"
+                        [fragment]="punkt.anker"
+                        (click)="schliessen()"
+                        class="block rounded-xl py-2 text-sm whitespace-nowrap hover:text-abendrot xl:px-3 xl:hover:bg-salbei"
+                      >
+                        {{ punkt.name }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </li>
+        }
+        <li>
+          <a
+            routerLink="/angebote"
+            fragment="kontakt"
+            (click)="schliessen()"
+            class="knopf mt-2 !px-5 !py-2.5 text-sm xl:mt-0"
+          >
+            Kontakt
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" #inhalt tabindex="-1" class="outline-none">
+  <router-outlet />
+</main>
+
+<footer class="bg-tanne py-16 text-creme/80">
+  <div class="rahmen grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-serif text-2xl text-creme">Heike Krauß</p>
+      <p class="mt-2">Ganzheitliche Begleitung</p>
+    </div>
+
+    <div>
+      <p class="mb-3 font-bold text-creme">Navigation</p>
+      <ul class="space-y-2">
+        @for (seite of seiten; track seite.pfad) {
+          <li>
+            <a [routerLink]="seite.pfad" class="hover:text-apricot">{{ seite.name }}</a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <p class="mb-3 font-bold text-creme">Kontakt</p>
+      <ul class="space-y-2">
+        <li>
+          <a [href]="kontakt.telefonLink" class="hover:text-apricot"
+            >Telefon: {{ kontakt.telefon }}</a
+          >
+        </li>
+        <li><a [href]="kontakt.whatsapp" rel="noopener" class="hover:text-apricot">WhatsApp</a></li>
+        <li>
+          <a [href]="'mailto:' + kontakt.mail" class="hover:text-apricot">{{ kontakt.mail }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="mb-3 font-bold text-creme">Folge mir</p>
+      <ul class="space-y-2">
+        <li>
+          <a [href]="kontakt.instagram" rel="noopener" class="hover:text-apricot">Instagram</a>
+        </li>
+        <li><a routerLink="/impressum" class="hover:text-apricot">Impressum</a></li>
+        <li><a routerLink="/datenschutz" class="hover:text-apricot">Datenschutzinformation</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="rahmen mt-12 text-sm">© 2026 Heike Krauß. Alle Rechte vorbehalten.</p>
+</footer>

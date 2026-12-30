@@ -1,0 +1,164 @@
+<section class="abschnitt">
+  <div class="rahmen">
+    <p class="dachzeile">Für Unternehmen</p>
+    <h1 class="max-w-4xl text-4xl leading-[1.12] sm:text-6xl">
+      Veränderung lässt sich nicht verhindern. <em class="text-abendrot">Aber gut begleiten.</em>
+    </h1>
+    <div class="fliess mt-7 max-w-2xl">
+      <p>
+        Ich begleite Führungskräfte und Teams durch berufliche Veränderungsprozesse – wenn Rollen
+        sich verändern, Strukturen neu entstehen oder Menschen Orientierung brauchen.
+      </p>
+      <p>
+        Dabei verbinde ich langjährige Unternehmens- und Führungserfahrung mit systemischem
+        Coaching, Business Training und Change-Kompetenz. Für Veränderungen, die nicht nur
+        organisiert, sondern auch von Menschen getragen werden.
+      </p>
+    </div>
+    <a routerLink="/unternehmen" fragment="anfrage" class="knopf mt-9">Kennenlerngespräch</a>
+  </div>
+</section>
+
+<section class="abschnitt bg-sand">
+  <div class="rahmen grid gap-10 lg:grid-cols-2">
+    <h2 class="titel">Wenn Veränderung mehr ist als ein neues Organigramm</h2>
+    <div class="fliess">
+      <p>
+        Neue Strukturen. Andere Verantwortlichkeiten. Neue Führungskonstellationen. Ein Team, das
+        sich neu finden muss.
+      </p>
+      <p>Veränderung betrifft nicht nur Prozesse und Zuständigkeiten. Sie betrifft Menschen.</p>
+      <p>
+        Führungskräfte sollen Orientierung geben, während sie selbst mit neuen Anforderungen
+        umgehen. Teams müssen arbeitsfähig bleiben, obwohl Vertrautes wegfällt. Entscheidungen
+        müssen getroffen werden, auch wenn noch nicht alle Antworten da sind.
+      </p>
+      <p class="font-serif text-2xl text-tanne">Genau hier setze ich an.</p>
+      <p>
+        Nicht mit fertigen Lösungen von außen. Sondern mit Klarheit darüber, was gerade wirklich
+        gebraucht wird und welcher nächste Schritt sinnvoll ist.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="rahmen">
+    <h2 class="titel">Wie ich Sie unterstützen kann</h2>
+    <div class="mt-12 space-y-5">
+      @for (angebot of angebote; track angebot.id) {
+        <article [id]="angebot.id" class="karte grid scroll-mt-24 gap-8 lg:grid-cols-[3fr_2fr]">
+          <div>
+            <p class="dachzeile">{{ angebot.titel }}</p>
+            <h3 class="text-2xl">{{ angebot.kern }}</h3>
+            <div class="mt-4 space-y-3">
+              @for (text of angebot.texte; track text) {
+                <p>{{ text }}</p>
+              }
+            </div>
+            @if (angebot.zusatz) {
+              <p class="mt-4 text-sm font-semibold">{{ angebot.zusatz }}</p>
+            }
+            <a [href]="anfrage('Unternehmensanfrage: ' + angebot.titel)" class="knopf mt-7">{{
+              angebot.link
+            }}</a>
+          </div>
+          @if (angebot.themen.length) {
+            <div>
+              <p class="mb-4 font-bold text-tanne">Mögliche Themen</p>
+              <ul class="haken">
+                @for (thema of angebot.themen; track thema) {
+                  <li>{{ thema }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt bg-tanne text-creme">
+  <div class="rahmen max-w-4xl!">
+    <h2 class="titel text-creme!">Ich kenne Veränderung von beiden Seiten</h2>
+    <div class="fliess mt-7">
+      <p>
+        Rund 20 Jahre habe ich in Unternehmen Verantwortung übernommen, Teams geführt und Projekte,
+        Programme und Veränderungsprozesse begleitet. Ich kenne Unternehmensrealität nicht nur aus
+        Lehrbüchern.
+      </p>
+      <p>
+        Ich kenne Entscheidungen unter Unsicherheit. Unterschiedliche Interessen. Verantwortung für
+        Menschen und Ergebnisse. Internationale Zusammenarbeit. Und die Herausforderung, Veränderung
+        voranzutreiben, während das Tagesgeschäft weiterläuft.
+      </p>
+      <p>
+        2025 habe ich Veränderung noch einmal aus einer anderen Perspektive erlebt: Eine
+        Umstrukturierung beendete auch meine bisherige Position. Was vorher berufliche Aufgabe war,
+        wurde plötzlich persönliche Erfahrung.
+      </p>
+      <p>
+        Heute verbinde ich beide Perspektiven mit meinen Ausbildungen im systemischen Coaching,
+        Business Training und Change Management.
+      </p>
+      <p class="font-serif text-2xl text-apricot">
+        Ich kenne Veränderung als Führungskraft. Als Betroffene. Und heute als Begleiterin.
+      </p>
+    </div>
+    <a
+      routerLink="/ueber-mich"
+      fragment="was-ich-mitbringe"
+      class="mt-8 inline-block font-semibold text-apricot underline underline-offset-4"
+    >
+      Was ich mitbringe
+    </a>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="rahmen max-w-4xl!">
+    <h2 class="titel">Wie eine Zusammenarbeit aussehen kann</h2>
+    <div class="fliess mt-7">
+      <p>
+        Manchmal reicht ein einzelnes Coaching-Gespräch. Manchmal braucht ein Team einen moderierten
+        Tag. Und manchmal ist es sinnvoll, einen Veränderungsprozess über mehrere Wochen oder Monate
+        zu begleiten.
+      </p>
+      <p>
+        Deshalb arbeite ich nicht mit einem starren Standardprogramm. Wir starten mit Ihrer
+        Situation.
+      </p>
+      <ul class="font-serif text-2xl text-tanne italic">
+        <li>Was verändert sich gerade?</li>
+        <li>Wo hakt es?</li>
+        <li>Was soll danach anders sein?</li>
+      </ul>
+      <p>
+        Daraus entwickeln wir das Format, das zu Ihrem Unternehmen, Ihren Führungskräften und Ihrem
+        Team passt.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="anfrage" class="abschnitt bg-salbei">
+  <div class="rahmen max-w-3xl! text-center">
+    <p class="dachzeile">Lassen Sie uns sprechen</p>
+    <h2 class="titel">Was braucht Ihre Veränderung gerade?</h2>
+    <div class="fliess mt-7">
+      <p>
+        Sie möchten eine Führungskraft unterstützen, ein Team durch eine Veränderung begleiten oder
+        suchen ein passendes Workshop-Format?
+      </p>
+      <p>
+        Schildern Sie mir kurz, worum es geht. Ich melde mich persönlich bei Ihnen und wir klären,
+        ob und wie ich Sie unterstützen kann.
+      </p>
+    </div>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a [href]="anfrage('Unternehmensanfrage')" class="knopf">Unternehmensanfrage senden</a>
+      <a [href]="kontakt.telefonLink" class="knopf-hell">{{ kontakt.telefon }}</a>
+    </div>
+  </div>
+</section>
